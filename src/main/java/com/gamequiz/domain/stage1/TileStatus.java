@@ -12,12 +12,16 @@ public enum TileStatus {
     RED_STEAL,
     SELECTED;
 
-    /** A stolen tile counts for the team that stole it. */
-    public boolean isOwnedBy(Team team) {
+    /** The team that owns the tile (a stolen tile counts for the team that stole it), or {@code null}. */
+    public Team owner() {
         return switch (this) {
-            case BLUE, BLUE_STEAL -> team == Team.BLUE;
-            case RED, RED_STEAL -> team == Team.RED;
-            default -> false;
+            case BLUE, BLUE_STEAL -> Team.BLUE;
+            case RED, RED_STEAL -> Team.RED;
+            default -> null;
         };
+    }
+
+    public boolean isOwnedBy(Team team) {
+        return owner() == team;
     }
 }
