@@ -22,6 +22,7 @@ public final class Stage1State {
     public static final int SIZE = 4;
     public static final int INITIAL_TIME_SECONDS = 360;
     public static final int INITIAL_STEALS = 2;
+    public static final int TILE_POINTS_STEP = 5;
     public static final int LINE_BONUS_POINTS = 5;
     public static final int TIME_BONUS_STEP_SECONDS = 15;
     public static final int TIME_BONUS_STEP_POINTS = 5;
@@ -35,6 +36,7 @@ public final class Stage1State {
     private final ScoreSink scores;
     private final TileStatus[][] board = new TileStatus[SIZE][SIZE];
     /** The four categories of this game, left to right. */
+    private final Team[][] tileScorer = new Team[SIZE][SIZE];
     private final Stage1Column[] columns = new Stage1Column[SIZE];
     private final Set<Line> completedLines = new LinkedHashSet<>();
     private final Map<Team, CountdownTimer> timers = new EnumMap<>(Team.class);
@@ -63,11 +65,30 @@ public final class Stage1State {
 
     // ---- board -----------------------------------------------------------------------------------------------
 
+    public static int tilePoints(int row) {
+        return (row + 1) * TILE_POINTS_STEP;
+    }
+
     /** Changes a tile and awards the line bonus to a team that has just completed a new line. */
     public void setTile(int row, int col, TileStatus status) {
         checkCell(row, col);
         board[row][col] = Objects.requireNonNull(status, "status");
+        payTile(row, col, status.owner());
         awardCompletedLines();
+    }
+
+    private void payTile(int row, int col, Team newOwner) {
+        Team paid = tileScorer[row][col];
+        if (paid == newOwner) {
+            return;
+        }
+        if (paid != null) {
+            scores.add(paid, -tilePoints(row));
+        }
+        if (newOwner != null) {
+            scores.add(newOwner, tilePoints(row));
+        }
+        tileScorer[row][col] = newOwner;
     }
 
     public TileStatus tile(int row, int col) {
@@ -130,6 +151,16 @@ public final class Stage1State {
     /** Loads the stored question (text, image, sound) of a tile onto the screen. */
     public void activateTile(int row, int col) {
         Stage1Question question = question(row, col);
+        if (board[row][col] == TileStatus.DEFAULT) {
+            for (TileStatus[] line : board) {
+                for (int c = 0; c < SIZE; c++) {
+                    if (line[c] == TileStatus.SELECTED) {
+                        line[c] = TileStatus.DEFAULT;
+                    }
+                }
+            }
+            board[row][col] = TileStatus.SELECTED;
+        }
         currentText = question.text();
         currentImage = question.hasImage() ? question.image() : null;
         currentSound = question.hasSound() ? question.sound() : null;
@@ -241,6 +272,9 @@ public final class Stage1State {
             java.util.Arrays.fill(row, TileStatus.DEFAULT);
         }
         completedLines.clear();
+        for (Team[] line : tileScorer) {
+            java.util.Arrays.fill(line, null);
+        }
         timers.values().forEach(CountdownTimer::reset);
         resetSteals();
         clearCurrentQuestion();
