@@ -32,7 +32,9 @@ function build(ctx) {
   return [
     h('section', { class: 'card', dataset: { role: 'live' } },
         h('h2', null, 'Etap 1 – na żywo'),
-        h('h3', null, 'Kafelki planszy'), tileGrid,
+        h('h3', null, 'Kafelki planszy'),
+        h('p', { class: 'muted' }, '„▶ Na ekran” sam ustawia kafelek jako wybrany. Kafelek niebieskich/czerwonych (też ze stealem) od razu dodaje im punkty z jego wiersza; zmiana statusu cofa i przelicza punkty.'),
+        tileGrid,
         h('h3', null, 'Pytanie na ekranie'), freeText,
         h('div', { class: 'row' },
             h('button', { type: 'button', class: 'btn btn-primary', onclick: async () => {
