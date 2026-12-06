@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class CoverImages {
 
     /** Blur strength in percent for levels 1..3. */
-    private static final int[] BLUR_PERCENT = {90, 70, 50};
+    private static final int[] BLUR_PERCENT = {80, 65, 50};
     private static final int MAX_SIDE = 1000;
     private static final double MAX_RADIUS_FRACTION = 0.10;
 

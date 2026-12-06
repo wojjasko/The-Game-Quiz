@@ -14,7 +14,7 @@ public class QuizProperties {
     /** When not blank, creating a game requires this code. Use it to restrict the server to chosen people. */
     private String accessCode = "";
 
-    /** Directory with {@code images/stage1}, {@code images/stage2} and {@code sounds}. */
+    /** Directory with {@code images/stage1} and {@code sounds}. */
     private String mediaDir = "./media";
 
     /** Directory with the editable question bank: {@code stage1-categories.json}, {@code stage2-questions.json}, {@code stage3-cards.json}. */

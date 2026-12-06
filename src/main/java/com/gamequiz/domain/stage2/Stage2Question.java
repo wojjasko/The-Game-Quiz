@@ -3,8 +3,8 @@ package com.gamequiz.domain.stage2;
 import com.gamequiz.domain.common.Names;
 
 /**
- * One question of stage 2 ("which game is this?"): three image file names (from {@code media/images/stage2})
- * and the answer, which is only ever shown to the host.
+ * One question of stage 2 ("which game is this?"): the answer (the game name) and the file name of its cover
+ * from {@code data/covers}. Both are only ever shown to the host until the cover is revealed.
  */
 public record Stage2Question(String answer, String cover) {
 
