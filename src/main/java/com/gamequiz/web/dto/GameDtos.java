@@ -43,12 +43,12 @@ public final class GameDtos {
                              List<int[][]> completedLines) {
     }
 
-    public record ImageView(int index, String url, boolean revealed) {
-    }
-
-    /** {@code images} describes only the selected question so that other images are not leaked early. */
-    public record Stage2View(int selectedQuestion, List<Stage2Outcome> outcomes, List<ImageView> images,
-                             Integer focusedImageIndex) {
+    /**
+     * {@code level} 0 = hidden, 1..3 = blurred, 4 = revealed. {@code coverUrl} is {@code null} at level 0;
+     * {@code answer} is {@code null} until level 4.
+     */
+    public record Stage2View(int selectedQuestion, List<Stage2Outcome> outcomes, int level, String coverUrl,
+                             String answer) {
     }
 
     public record CardView(int id, String category, boolean used, CardResult result) {
@@ -130,7 +130,7 @@ public final class GameDtos {
     public record OutcomeRequest(Stage2Outcome outcome) {
     }
 
-    public record FocusRequest(Integer imageIndex) {
+    public record LevelRequest(Integer level) {
     }
 
     public record LifelineRequest(Team team) {
