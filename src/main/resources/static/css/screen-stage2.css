@@ -1,4 +1,4 @@
-/* Stage 2: "which game is this?" - numbered questions and three blurred images. */
+/* Stage 2: "which game is this?" - numbered questions and one cover unblurred in steps. */
 .stage2.stage-container { margin-top: 30px; display: flex; flex-direction: column; align-items: center; }
 .numbers-nav { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; }
 
@@ -13,30 +13,33 @@
 .num-btn.status-RED { background: linear-gradient(135deg, #d31027, #ea384d); border: 2px solid #ff4e00; box-shadow: 0 0 15px rgba(255, 78, 0, 0.6); }
 .num-btn.active { transform: scale(1.22); z-index: 5; border-width: 3px; }
 
-.gallery-container { display: flex; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto; position: relative; flex-wrap: wrap; }
 
-.img-card {
-    width: 340px; max-width: 100%; height: 220px; background: rgba(22, 27, 34, 0.85); border: 2px solid #45f3ff;
-    border-radius: 14px; overflow: hidden; position: relative; box-shadow: 0 0 15px rgba(69, 243, 255, 0.2);
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+.cover-frame {
+    position: relative; width: min(420px, 80vw); aspect-ratio: 3 / 4; max-height: 62vh; background: rgba(22, 27, 34, 0.85);
+    border: 3px solid #45f3ff; border-radius: 16px; overflow: hidden; box-shadow: 0 0 25px rgba(69, 243, 255, 0.3);
+    transition: box-shadow 0.6s ease, border-color 0.6s ease;
 }
-.img-card img {
-    width: 100%; height: 100%; object-fit: cover; filter: blur(20px);
-    transition: filter 0.5s ease, transform 0.3s ease; pointer-events: none; -webkit-user-select: none; user-select: none;
+.cover-frame.revealed { border-color: #ff007f; box-shadow: 0 0 60px rgba(255, 0, 127, 0.8); }
+.cover-placeholder {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 140px; font-weight: 900; color: #45f3ff; text-shadow: 0 0 30px rgba(69, 243, 255, 0.7);
+    transition: opacity 0.4s ease;
 }
-.img-card.unblurred img, .img-card.active-center img { filter: blur(0); }
-.img-placeholder { height: 100%; display: flex; align-items: center; justify-content: center; color: #6b5a93; font-size: 14px; }
+.cover-placeholder.hidden { opacity: 0; }
+.cover-img { position: absolute; inset: 0; }
+.cover-img .layer {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+    transition: opacity 0.6s ease; pointer-events: none; -webkit-user-select: none; user-select: none;
+}
+.cover-img .layer.in { opacity: 1; }
 
-.img-card.active-center {
-    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(2.2); z-index: 1000;
-    border-color: #ff007f; box-shadow: 0 0 50px rgba(255, 0, 127, 0.9);
-}
-.backdrop {
-    position: fixed; inset: 0; background: rgba(8, 3, 14, 0.85); backdrop-filter: blur(4px);
-    opacity: 0; pointer-events: none; transition: opacity 0.4s ease; z-index: 999;
-}
-.backdrop.visible { opacity: 1; }
+.level-dots { display: flex; gap: 14px; margin-top: 22px; }
+.level-dots .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #45f3ff; transition: all 0.4s ease; }
+.level-dots .dot.on { background: #45f3ff; box-shadow: 0 0 12px rgba(69, 243, 255, 0.9); }
 
-@media (max-width: 900px) {
-    .img-card.active-center { transform: translate(-50%, -50%) scale(1.2); }
+.game-name {
+    margin-top: 22px; min-height: 52px; font-size: 40px; font-weight: 900; letter-spacing: 2px; text-align: center; color: #fff;
+    text-shadow: 0 0 20px rgba(255, 0, 127, 0.9); opacity: 0; transform: translateY(20px) scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
+.game-name.show { opacity: 1; transform: none; }

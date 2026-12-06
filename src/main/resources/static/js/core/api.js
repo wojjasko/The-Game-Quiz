@@ -87,8 +87,7 @@ export function hostApi(code, token) {
     rerollQuestion: (number) => call('POST', `${s2}/questions/${number}/reroll`),
     selectQuestion: (number) => call('PUT', `${s2}/question`, { number }),
     setOutcome: (number, outcome) => call('PUT', `${s2}/questions/${number}/outcome`, { outcome }),
-    focusImage: (imageIndex) => call('PUT', `${s2}/focus`, { imageIndex }),
-    unfocusImage: () => call('DELETE', `${s2}/focus`),
+    setLevel: (level) => call('PUT', `${s2}/level`, { level }),
     // stage 3
     swapCard: (id) => call('POST', `${s3}/cards/${id}/swap`),
     openCard: (id) => call('POST', `${s3}/cards/${id}/open`),

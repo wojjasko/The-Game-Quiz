@@ -1,22 +1,15 @@
+import { plain } from '../core/text.js';
 import { h, role, ensureLayout, protectMedia } from '../core/dom.js';
 
 function build(root) {
   root.append(h('div', { class: 'stage2 stage-container' },
-      h('div', { class: 'backdrop', dataset: { role: 'backdrop' } }),
       h('div', { class: 'numbers-nav', dataset: { role: 'nav' } }),
-      h('div', { class: 'gallery-container', dataset: { role: 'gallery' } },
-          ...[0, 1, 2].map((i) => h('div', { class: 'img-card', dataset: { index: i } })))));
-}
-
-function fillCard(card, image) {
-  const url = image && image.url ? image.url : '';
-  if (card.dataset.url === url && card.firstChild) return;
-  card.dataset.url = url;
-  if (url) {
-    card.replaceChildren(protectMedia(h('img', { src: url, alt: '' })));
-  } else {
-    card.replaceChildren(h('div', { class: 'img-placeholder' }, 'Brak obrazka'));
-  }
+      h('div', { class: 'cover-frame', dataset: { role: 'frame' } },
+          h('div', { class: 'cover-placeholder', dataset: { role: 'placeholder' } }, '?'),
+          h('div', { class: 'cover-img', dataset: { role: 'cover' } })),
+      h('div', { class: 'level-dots', dataset: { role: 'dots' } },
+          ...[1, 2, 3].map((n) => h('span', { class: 'dot', dataset: { dot: n } }))),
+      h('div', { class: 'game-name', dataset: { role: 'name' } })));
 }
 
 export function renderStage2(root, stage2) {
@@ -31,14 +24,37 @@ export function renderStage2(root, stage2) {
     }, n);
   }));
 
-  let focused = false;
-  root.querySelectorAll('.img-card').forEach((card, i) => {
-    const image = stage2.images[i];
-    fillCard(card, image);
-    const isFocused = stage2.focusedImageIndex === i;
-    focused = focused || isFocused;
-    card.classList.toggle('unblurred', !!(image && image.revealed));
-    card.classList.toggle('active-center', isFocused);
+  const level = stage2.level || 0;
+  const frame = role(root, 'frame');
+  frame.classList.toggle('revealed', level >= 4);
+  role(root, 'placeholder').classList.toggle('hidden', level > 0);
+
+  // Crossfade: a new layer is added on top and the old ones are removed once it has loaded.
+  const cover = role(root, 'cover');
+  const url = stage2.coverUrl || '';
+  if (cover.dataset.url !== url) {
+    cover.dataset.url = url;
+    if (!url) {
+      cover.replaceChildren();
+    } else {
+      const img = protectMedia(h('img', { class: 'layer', alt: '' }));
+      img.onload = () => {
+        img.classList.add('in');
+        setTimeout(() => {
+          Array.from(cover.children).filter((c) => c !== img).forEach((c) => c.remove());
+        }, 700);
+      };
+      img.onerror = () => { cover.dataset.url = ''; };
+      img.src = url;
+      cover.append(img);
+    }
+  }
+
+  root.querySelectorAll('.dot').forEach((dot) => {
+    dot.classList.toggle('on', Number(dot.dataset.dot) <= level);
   });
-  role(root, 'backdrop').classList.toggle('visible', focused);
+  const name = role(root, 'name');
+  const answer = plain(stage2.answer || '');
+  if (name.textContent !== answer) name.textContent = answer;
+  name.classList.toggle('show', !!answer);
 }

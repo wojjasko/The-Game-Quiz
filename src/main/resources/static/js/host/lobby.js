@@ -21,7 +21,7 @@ function renderStage2(box, host, ctx) {
     box.replaceChildren(...host.stage2Questions.map((q, i) =>
         h('div', { class: 'set-line', dataset: { question: i + 1 } },
             h('span', { class: 'row-label' }, `Pytanie ${i + 1}`),
-            h('span', null, h('b', { class: 'answer' }, q.answer), h('span', { class: 'muted' }, ` [${q.images.join(', ')}]`)),
+            h('span', null, h('b', { class: 'answer' }, q.answer), h('span', { class: 'muted' }, ` [${q.cover}]`)),
             h('button', { type: 'button', class: 'btn btn-small btn-warn', onclick: () => ctx.run(ctx.api.rerollQuestion(i + 1)) },
                 '🎲 Losuj'))));
 }

@@ -1,45 +1,53 @@
+// Host panel of the lobby: review the question set drawn for this game (with answers) and re-draw what you dislike.
+// The questions themselves live in data/*.json on the server; this panel only shows and draws them.
 import { h, role, ensureLayout } from '../core/dom.js';
-import { TEAMS, TEAM_LABEL } from '../core/constants.js';
-import { plain } from '../core/text.js';
+import { ROW_POINTS } from '../core/constants.js';
 
-/**
- * ctx: { playerId: string|null, onJoin({name, team}), onLeave() }
- * The join form is built once and only shown/hidden afterwards, so typed text survives re-renders.
- */
-export function renderLobby(root, snap, ctx) {
-  ensureLayout(root, 'lobby', (r) => {
-    r.append(h('section', { class: 'lobby' },
-        h('div', { class: 'lobby-code-label' }, 'KOD GRY'),
-        h('div', { class: 'lobby-code', dataset: { role: 'code' } }),
-        h('div', { class: 'lobby-teams' }, ...TEAMS.map((team) =>
-            h('div', { class: `lobby-team lobby-team-${team.toLowerCase()}`, dataset: { team } },
-                h('h3', { dataset: { role: 'name' } }),
-                h('div', { class: 'lobby-count', dataset: { role: 'count' } }),
-                h('ul', { class: 'lobby-players', dataset: { role: 'players' } })))),
-        h('form', { class: 'join-form', dataset: { role: 'join-form' }, onsubmit: (e) => {
-                e.preventDefault();
-                const form = e.currentTarget;
-                ctx.onJoin({ name: form.elements.name.value.trim(), team: form.elements.team.value });
-              } },
-            h('h3', null, 'Dolacz do gry'),
-            h('input', { name: 'name', type: 'text', maxlength: 24, required: true, placeholder: 'Twoj nick', autocomplete: 'off' }),
-            h('select', { name: 'team' }, ...TEAMS.map((t) => h('option', { value: t }, TEAM_LABEL[t]))),
-            h('button', { type: 'submit', class: 'btn btn-primary' }, 'Dolacz')),
-        h('div', { class: 'leave-box', dataset: { role: 'leave-box' } },
-            h('p', null, 'Jestes w grze. Czekaj na start rundy.'),
-            h('button', { type: 'button', class: 'btn btn-danger', dataset: { role: 'leave' }, onclick: () => ctx.onLeave() },
-                'Opusc gre'))));
-  });
+function renderStage1(box, host, ctx) {
+    box.replaceChildren(...host.stage1Columns.map((column, col) =>
+        h('div', { class: 'set-block', dataset: { column: col } },
+            h('div', { class: 'set-head' },
+                h('strong', null, `Kolumna ${col + 1}: ${column.name}`),
+                h('button', { type: 'button', class: 'btn btn-small btn-warn', onclick: () => ctx.run(ctx.api.rerollColumn(col)) },
+                    '🎲 Losuj kolumnę')),
+            ...column.questions.map((q, row) => h('div', { class: 'set-line' },
+                h('span', { class: 'row-label' }, `${ROW_POINTS[row]} pkt`),
+                h('span', null, q.text, ' → ', h('b', { class: 'answer' }, q.answer || '(brak odpowiedzi)'),
+                    q.image ? h('span', { class: 'muted' }, ` [obrazek: ${q.image}]`) : null,
+                    q.sound ? h('span', { class: 'muted' }, ` [dźwięk: ${q.sound}]`) : null))))));
+}
 
-  role(root, 'code').textContent = snap.code;
-  for (const team of TEAMS) {
-    const box = root.querySelector(`.lobby-team[data-team="${team}"]`);
-    const data = snap.teams[team];
-    role(box, 'name').textContent = plain(data.name);
-    role(box, 'count').textContent = `Graczy: ${data.players.length}`;
-    role(box, 'players').replaceChildren(...data.players.map((p) => h('li', null, plain(p))));
-  }
-  const joined = !!ctx.playerId;
-  role(root, 'join-form').hidden = joined;
-  role(root, 'leave-box').hidden = !joined;
+function renderStage2(box, host, ctx) {
+    box.replaceChildren(...host.stage2Questions.map((q, i) =>
+        h('div', { class: 'set-line', dataset: { question: i + 1 } },
+            h('span', { class: 'row-label' }, `Pytanie ${i + 1}`),
+            h('span', null, h('b', { class: 'answer' }, q.answer), h('span', { class: 'muted' }, ` [${q.cover}]`)),
+            h('button', { type: 'button', class: 'btn btn-small btn-warn', onclick: () => ctx.run(ctx.api.rerollQuestion(i + 1)) },
+                '🎲 Losuj'))));
+}
+
+function renderStage3(box, host, ctx) {
+    box.replaceChildren(...host.stage3Cards.map((card) =>
+        h('div', { class: 'set-line', dataset: { cardId: card.id } },
+            h('span', { class: 'row-label' }, card.category),
+            h('span', null, card.question, ' → ', h('b', { class: 'answer' }, card.correctAnswer)),
+            h('button', { type: 'button', class: 'btn btn-small btn-warn', disabled: card.used,
+                onclick: () => ctx.run(ctx.api.swapCard(card.id)) }, '🎲 Wymień'))));
+}
+
+export function renderLobbyPanel(root, host, ctx) {
+    ensureLayout(root, 'lobby', (r) => r.append(
+        h('section', { class: 'card' },
+            h('h2', null, 'Zestaw pytań na tę grę'),
+            h('p', { class: 'muted' },
+                'Zestaw jest losowany z bazy pytań (pliki w katalogu data/ na serwerze). Przed startem możesz przelosować całość albo pojedyncze pozycje. Po starcie gry zestaw jest zablokowany.'),
+            h('div', { class: 'row' },
+                h('button', { type: 'button', class: 'btn btn-danger', dataset: { role: 'redraw' },
+                    onclick: () => ctx.run(ctx.api.redrawQuestions()) }, '🎲 Losuj cały zestaw ponownie')),
+            h('h3', null, 'Etap 1 – kategorie i pytania'), h('div', { dataset: { role: 'set1' } }),
+            h('h3', null, 'Etap 2 – co to za gra?'), h('div', { dataset: { role: 'set2' } }),
+            h('h3', null, 'Etap 3 – karty na stole'), h('div', { dataset: { role: 'set3' } }))));
+    renderStage1(role(root, 'set1'), host, ctx);
+    renderStage2(role(root, 'set2'), host, ctx);
+    renderStage3(role(root, 'set3'), host, ctx);
 }
