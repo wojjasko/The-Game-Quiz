@@ -15,7 +15,6 @@ import com.gamequiz.domain.stage3.TableCard;
 import com.gamequiz.web.dto.GameDtos.CardView;
 import com.gamequiz.web.dto.GameDtos.GameSnapshot;
 import com.gamequiz.web.dto.GameDtos.HostSnapshot;
-import com.gamequiz.web.dto.GameDtos.ImageView;
 import com.gamequiz.web.dto.GameDtos.PlayerView;
 import com.gamequiz.web.dto.GameDtos.QuestionView;
 import com.gamequiz.web.dto.GameDtos.Stage1View;
@@ -58,7 +57,7 @@ public class GameViews {
                 session.countdownSeconds(),
                 teams,
                 phase == GamePhase.STAGE_1 ? stage1(session.stage1()) : null,
-                phase == GamePhase.STAGE_2 ? stage2(session.stage2()) : null,
+                phase == GamePhase.STAGE_2 ? stage2(session.code(), session.stage2()) : null,
                 phase == GamePhase.STAGE_3 ? stage3(session.stage3()) : null);
     }
 
@@ -130,19 +129,17 @@ public class GameViews {
         return timers;
     }
 
-    private Stage2View stage2(Stage2State state) {
+    private Stage2View stage2(String code, Stage2State state) {
         List<Stage2Outcome> outcomes = new ArrayList<>();
         for (int number = 1; number <= Stage2State.QUESTION_COUNT; number++) {
             outcomes.add(state.outcome(number));
         }
         int selected = state.selectedQuestion();
-        List<ImageView> images = new ArrayList<>();
-        for (int index = 0; index < Stage2State.IMAGES_PER_QUESTION; index++) {
-            String file = state.imageFile(selected, index);
-            images.add(new ImageView(index, media.stage2ImageExists(file) ? media.stage2ImageUrl(file) : null,
-                    state.isRevealed(selected, index)));
-        }
-        return new Stage2View(selected, outcomes, images, state.focusedImage());
+        int level = state.level(selected);
+        String coverUrl = level == 0 ? null
+                : "/api/games/" + code + "/stage2/cover?v=" + selected + "-" + level;
+        String answer = level == Stage2State.REVEAL_LEVEL ? state.question(selected).answer() : null;
+        return new Stage2View(selected, outcomes, level, coverUrl, answer);
     }
 
     private Stage3View stage3(Stage3State state) {
