@@ -10,6 +10,7 @@ import { renderStage3 } from './stage3.js';
 import { renderFinal } from './final.js';
 import { playPhaseTransition, updateCountdown } from './transition.js';
 import { installSoundToggle, syncCountdownSound } from './sound.js';
+import { installRules } from './rules.js';
 
 const RENDERERS = {
   LOBBY: (root, snap, ctx) => renderLobby(root, snap, ctx),
@@ -100,6 +101,7 @@ export function startScreen() {
   }
 
   installSoundToggle();
+  installRules();
   doc.addEventListener('contextmenu', (e) => {
     if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) e.preventDefault();
   });

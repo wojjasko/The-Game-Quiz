@@ -135,3 +135,31 @@
     0%, 100% { box-shadow: 0 0 0 rgba(255, 0, 127, 0); }
     50% { box-shadow: 0 0 18px rgba(255, 0, 127, 0.9); }
 }
+
+/* ---- rules button (bottom right) and rules card ------------------------------------------------------------------ */
+.rules-toggle {
+    position: fixed; right: 16px; bottom: 16px; z-index: 9500; padding: 8px 14px; border-radius: 20px;
+    font-family: inherit; font-size: 12px; font-weight: 700; color: #c5a1ff; cursor: pointer;
+    background: rgba(18, 9, 31, 0.85); border: 1px solid rgba(102, 252, 241, 0.4); opacity: 0.75;
+}
+.rules-toggle:hover { opacity: 1; }
+.rules-overlay {
+    position: fixed; inset: 0; z-index: 9800; display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: rgba(8, 3, 14, 0.85); backdrop-filter: blur(4px);
+}
+.rules-overlay[hidden] { display: none; }
+.rules-card {
+    width: min(760px, 100%); max-height: 90vh; display: flex; flex-direction: column; padding: 24px 28px;
+    background: rgba(22, 27, 34, 0.97); border: 2px solid #45f3ff; border-radius: 16px;
+    box-shadow: 0 0 40px rgba(69, 243, 255, 0.35); color: #fff;
+}
+.rules-card h2 { margin: 0 0 12px; text-align: center; letter-spacing: 3px; color: #45f3ff; }
+.rules-body { overflow-y: auto; padding-right: 8px; }
+.rules-body h3 { margin: 16px 0 6px; color: #ff007f; font-size: 16px; }
+.rules-body { text-align: left; }
+.rules-body ul { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.rules-close {
+    margin: 18px auto 0; padding: 10px 36px; border-radius: 22px; font-family: inherit; font-weight: 700;
+    color: #fff; cursor: pointer; background: #ff007f; border: none;
+}
+.rules-close:hover { filter: brightness(1.15); }
