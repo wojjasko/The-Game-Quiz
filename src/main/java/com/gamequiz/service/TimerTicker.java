@@ -15,7 +15,8 @@ import java.util.Map;
  * Runs once per second for the running game:
  * <ul>
  *     <li>advances the start countdown (and starts stage 1 when it reaches zero),</li>
- *     <li>advances the stage-1 timers.</li>
+ *     <li>advances the stage-1 timers,</li>
+ *     <li>reveals a stage-2 cover a moment after it was answered.</li>
  * </ul>
  * Only small messages are sent, and only when something visibly changed.
  */
@@ -36,7 +37,9 @@ public class TimerTicker {
     public void tick() {
         for (GameSession session : registry.all()) {
             Tick tick = session.locked(() -> {
-                GameSnapshot state = session.tickCountdown(Instant.now()) ? views.publicSnapshot(session) : null;
+                boolean countdownChanged = session.tickCountdown(Instant.now());
+                boolean revealed = session.phase() == GamePhase.STAGE_2 && session.stage2().tick();
+                GameSnapshot state = countdownChanged || revealed ? views.publicSnapshot(session) : null;
                 Map<Team, TimerView> timers = session.phase() == GamePhase.STAGE_1 && session.stage1().tick()
                         ? views.timers(session) : null;
                 return new Tick(state, timers);

@@ -46,9 +46,10 @@ public final class GameDtos {
     /**
      * {@code level} 0 = hidden, 1..3 = blurred, 4 = revealed. {@code coverUrl} is {@code null} at level 0;
      * {@code answer} is {@code null} until level 4.
+     * {@code points} is what an answer is worth at the current level.
      */
-    public record Stage2View(int selectedQuestion, List<Stage2Outcome> outcomes, int level, String coverUrl,
-                             String answer) {
+    public record Stage2View(int selectedQuestion, List<Stage2Outcome> outcomes, int level, int points,
+                             String coverUrl, String answer) {
     }
 
     public record CardView(int id, String category, boolean used, CardResult result) {

@@ -139,7 +139,7 @@ public class GameViews {
         String coverUrl = level == 0 ? null
                 : "/api/games/" + code + "/stage2/cover?v=" + selected + "-" + level;
         String answer = level == Stage2State.REVEAL_LEVEL ? state.question(selected).answer() : null;
-        return new Stage2View(selected, outcomes, level, coverUrl, answer);
+        return new Stage2View(selected, outcomes, level, Stage2State.pointsForLevel(level), coverUrl, answer);
     }
 
     private Stage3View stage3(Stage3State state) {
