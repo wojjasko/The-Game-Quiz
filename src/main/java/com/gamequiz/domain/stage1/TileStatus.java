@@ -21,6 +21,11 @@ public enum TileStatus {
         };
     }
 
+    /** Whether the tile was taken from the opponent with a steal. */
+    public boolean isSteal() {
+        return this == BLUE_STEAL || this == RED_STEAL;
+    }
+
     public boolean isOwnedBy(Team team) {
         return owner() == team;
     }

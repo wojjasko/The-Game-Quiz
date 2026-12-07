@@ -293,7 +293,7 @@ public final class GameSession {
 
         List<Stage2Question> questions = new ArrayList<>(pool.stage2Questions());
         Collections.shuffle(questions, random);
-        this.stage2 = new Stage2State(questions.subList(0, Stage2State.QUESTION_COUNT));
+        this.stage2 = new Stage2State(scoreSink, questions.subList(0, Stage2State.QUESTION_COUNT));
 
         this.stage3 = new Stage3State(scoreSink, pool.stage3Cards(), random);
     }

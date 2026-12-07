@@ -22,8 +22,13 @@ public final class Stage1State {
     public static final int SIZE = 4;
     public static final int INITIAL_TIME_SECONDS = 360;
     public static final int INITIAL_STEALS = 2;
+    /** A tile is worth {@code (row + 1) * TILE_POINTS_STEP} points: 5, 10, 15, 20 from the top. */
     public static final int TILE_POINTS_STEP = 5;
-    public static final int LINE_BONUS_POINTS = 5;
+    public static final int LINE_BONUS_POINTS = 10;
+    /** A stolen tile always gives this many points, whatever its row. */
+    public static final int STEAL_POINTS = 10;
+    /** Tiles of this row and above (the 5-point row is row 0) cannot be stolen. */
+    public static final int FIRST_STEALABLE_ROW = 1;
     public static final int TIME_BONUS_STEP_SECONDS = 15;
     public static final int TIME_BONUS_STEP_POINTS = 5;
     public static final int TIME_BONUS_CAP_POINTS = 40;
@@ -35,8 +40,11 @@ public final class Stage1State {
 
     private final ScoreSink scores;
     private final TileStatus[][] board = new TileStatus[SIZE][SIZE];
-    /** The four categories of this game, left to right. */
+    /** The team that was paid the points of each tile, so a correction can take them back. */
     private final Team[][] tileScorer = new Team[SIZE][SIZE];
+    /** How many points each tile paid, so that a steal (flat 10) can be taken back exactly. */
+    private final int[][] tilePaid = new int[SIZE][SIZE];
+    /** The four categories of this game, left to right. */
     private final Stage1Column[] columns = new Stage1Column[SIZE];
     private final Set<Line> completedLines = new LinkedHashSet<>();
     private final Map<Team, CountdownTimer> timers = new EnumMap<>(Team.class);
@@ -65,30 +73,42 @@ public final class Stage1State {
 
     // ---- board -----------------------------------------------------------------------------------------------
 
+    /** Points of a tile: 5, 10, 15 or 20 depending on its row. */
     public static int tilePoints(int row) {
         return (row + 1) * TILE_POINTS_STEP;
     }
 
-    /** Changes a tile and awards the line bonus to a team that has just completed a new line. */
+    /**
+     * Changes a tile. A tile taken by a team (normally or by a steal) gives that team the points of its row at once;
+     * changing it again takes the points back from the previous team, so corrections keep the scores right.
+     * A team that completes a new line also gets the line bonus.
+     */
     public void setTile(int row, int col, TileStatus status) {
         checkCell(row, col);
-        board[row][col] = Objects.requireNonNull(status, "status");
-        payTile(row, col, status.owner());
+        Objects.requireNonNull(status, "status");
+        if (status.isSteal() && row < FIRST_STEALABLE_ROW) {
+            throw new IllegalArgumentException("The 5-point tiles cannot be stolen");
+        }
+        board[row][col] = status;
+        payTile(row, col, status);
         awardCompletedLines();
     }
 
-    private void payTile(int row, int col, Team newOwner) {
+    private void payTile(int row, int col, TileStatus status) {
+        Team newOwner = status.owner();
+        int newPoints = status.isSteal() ? STEAL_POINTS : tilePoints(row);
         Team paid = tileScorer[row][col];
-        if (paid == newOwner) {
+        if (paid == newOwner && (paid == null || tilePaid[row][col] == newPoints)) {
             return;
         }
         if (paid != null) {
-            scores.add(paid, -tilePoints(row));
+            scores.add(paid, -tilePaid[row][col]);
         }
         if (newOwner != null) {
-            scores.add(newOwner, tilePoints(row));
+            scores.add(newOwner, newPoints);
         }
         tileScorer[row][col] = newOwner;
+        tilePaid[row][col] = newOwner == null ? 0 : newPoints;
     }
 
     public TileStatus tile(int row, int col) {
@@ -148,7 +168,11 @@ public final class Stage1State {
 
     // ---- what is currently shown on the screen --------------------------------------------------------------------
 
-    /** Loads the stored question (text, image, sound) of a tile onto the screen. */
+    /**
+     * Loads the question (text, image, sound) of a tile onto the screen and marks the tile as selected.
+     * A tile that was already decided (taken, incorrect) keeps its status; an earlier selected tile that was never
+     * decided goes back to its default look, so only one tile is selected at a time.
+     */
     public void activateTile(int row, int col) {
         Stage1Question question = question(row, col);
         if (board[row][col] == TileStatus.DEFAULT) {
@@ -274,6 +298,9 @@ public final class Stage1State {
         completedLines.clear();
         for (Team[] line : tileScorer) {
             java.util.Arrays.fill(line, null);
+        }
+        for (int[] line : tilePaid) {
+            java.util.Arrays.fill(line, 0);
         }
         timers.values().forEach(CountdownTimer::reset);
         resetSteals();
