@@ -9,6 +9,7 @@ export function renderStage2Panel(root, host, ctx) {
           h('h3', null, '1. Wybór pytania'), h('div', { class: 'row', dataset: { role: 'questions' } }),
           h('p', { class: 'active-question' }, 'Poprawna odpowiedź: ', h('b', { class: 'correct-answer', dataset: { role: 'answer' } })),
           h('h3', null, '2. Kto odpowiedział na pytanie ', h('span', { dataset: { role: 'selected-label' } })),
+          h('p', { class: 'muted' }, 'Punkty naliczają się same: poziom 1 = 20, poziom 2 = 15, poziom 3 = 10. Po wyborze okładka sama się odkryje po ok. 2 s. Najpierw ustaw poziom okładki (krok 3), potem kliknij, kto odpowiedział.'),
           h('div', { class: 'row', dataset: { role: 'outcomes' } }),
           h('h3', null, '3. Okładka (poziom odblurowania)'), h('div', { class: 'row', dataset: { role: 'levels' } }))));
 

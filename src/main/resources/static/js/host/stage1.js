@@ -13,7 +13,7 @@ function build(ctx) {
     for (let c = 0; c < SIZE; c++) {
       tileGrid.append(h('select', { dataset: { row: r, col: c }, onchange: (e) =>
                 ctx.run(ctx.api.setTile(r, c, e.target.value)) },
-          ...TILE_STATUSES.map((s) => h('option', { value: s }, TILE_STATUS_LABEL[s]))));
+          ...TILE_STATUSES.map((s) => h('option', { value: s, disabled: r === 0 && s.endsWith('_STEAL') }, TILE_STATUS_LABEL[s]))));
     }
   }
 
@@ -33,7 +33,7 @@ function build(ctx) {
     h('section', { class: 'card', dataset: { role: 'live' } },
         h('h2', null, 'Etap 1 – na żywo'),
         h('h3', null, 'Kafelki planszy'),
-        h('p', { class: 'muted' }, '„▶ Na ekran” sam ustawia kafelek jako wybrany. Kafelek niebieskich/czerwonych (też ze stealem) od razu dodaje im punkty z jego wiersza; zmiana statusu cofa i przelicza punkty.'),
+        h('p', { class: 'muted' }, '„▶ Na ekran” sam ustawia kafelek jako wybrany. Kafelek niebieskich/czerwonych od razu dodaje im punkty z jego wiersza, a steal zawsze daje 10 pkt (kafelków za 5 pkt nie można stealować). Zmiana statusu cofa i przelicza punkty.'),
         tileGrid,
         h('h3', null, 'Pytanie na ekranie'), freeText,
         h('div', { class: 'row' },
