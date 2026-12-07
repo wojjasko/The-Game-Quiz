@@ -9,6 +9,7 @@ function build(root) {
           h('div', { class: 'cover-img', dataset: { role: 'cover' } })),
       h('div', { class: 'level-dots', dataset: { role: 'dots' } },
           ...[1, 2, 3].map((n) => h('span', { class: 'dot', dataset: { dot: n } }))),
+      h('div', { class: 'cover-points', dataset: { role: 'points' } }),
       h('div', { class: 'game-name', dataset: { role: 'name' } })));
 }
 
@@ -53,6 +54,8 @@ export function renderStage2(root, stage2) {
   root.querySelectorAll('.dot').forEach((dot) => {
     dot.classList.toggle('on', Number(dot.dataset.dot) <= level);
   });
+  const points = role(root, 'points');
+  points.textContent = stage2.points > 0 ? `${stage2.points} PKT` : '';
   const name = role(root, 'name');
   const answer = plain(stage2.answer || '');
   if (name.textContent !== answer) name.textContent = answer;

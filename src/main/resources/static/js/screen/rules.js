@@ -2,26 +2,31 @@
 import { h } from '../core/dom.js';
 
 const STAGES = [
-    ['Etap 1 - Tablica pytan', [
-        'Plansza ma 4 kolumny (kategorie) i 4 rzedy. Im nizej, tym trudniejsze pytanie.',
-        'Kafelek warty jest 5, 10, 15 lub 20 punktow - zalezy od rzedu.',
-        'Druzyny odpowiadaja na zmiane. Poprawna odpowiedz = kafelek w kolorze druzyny i punkty od razu.',
-        'Kazda druzyna ma wlasny zegar - 6 minut.',
-        'Kazda druzyna ma 2 "steale" - pozwalaja przejac kafelek, o ktory walczy druzyna przeciwna.',
-        'Pelna linia (rzad, kolumna lub przekatna) w jednym kolorze to bonus +5 punktow.',
-        'Na koniec za niewykorzystany czas jest dodatkowy bonus punktow.']],
+    ['Etap 1 - Matryca pytan', [
+        'Druzyny na przemian wybieraja pola z tablicy 4x4, na ktore chca odpowiadac.',
+        'Kolumny to kategorie pytan, a wiersze to trudnosc i punktacja: 5 pkt to najlatwiejsze pytania, 20 pkt - najtrudniejsze.',
+        'Kazda druzyna ma 6 minut na caly etap i sama decyduje, jak je rozlozy.',
+        'Czas plynie od chwili, gdy prowadzacy przeczyta pytanie, do odpowiedzi druzyny.',
+        'Kazde 15 niewykorzystanych sekund to 5 punktow - mozna w ten sposob zdobyc maksymalnie 40 pkt (za 2 minuty).',
+        'Poprawna odpowiedz daje druzynie punkty z danego pola.',
+        'Kazda druzyna ma 2 steale: moze przejac pytanie przeciwnika, jesli ten odpowiedzial na nie blednie.',
+        'Stealowac mozna tylko pytania za minimum 10 pkt (nie te za 5). Poprawna odpowiedz przy stealu to zawsze 10 pkt.',
+        'Polaczenie 3 pol swojej druzyny w jednej linii (poziomo, pionowo lub ukosnie) daje dodatkowe 10 pkt za kazde takie polaczenie.']],
     ['Etap 2 - Co to za gra?', [
-        'Na ekranie pojawia sie okladka gry, bardzo mocno rozmyta.',
-        'Co chwile okladka robi sie ostrzejsza - sa trzy poziomy wyrazistosci.',
-        'Kto pierwszy zgadnie, jak nazywa sie gra, wygrywa to pytanie.',
-        'Na koncu prowadzacy odkrywa okladke i pokazuje prawidlowa nazwe gry.',
-        'Jest 8 okladek. Kazda ma swojego zwyciezce: druzyne niebieska, czerwona albo nikogo.']],
+        'Zadanie: odgadnac 8 gier na podstawie ich okladek.',
+        'Okladka ma 3 poziomy zablurowania. Poziom 1 jest zablurowany najmocniej - poprawna odpowiedz daje tu najwiecej: 20 pkt.',
+        'Poziom 2 jest zablurowany slabiej: 15 pkt. Poziom 3 - najslabiej: 10 pkt.',
+        'Kazdy poziom trwa 10 sekund.',
+        'Aby odpowiedziec, jeden gracz z druzyny musi sie zglosic. Nie moze sie wtedy konsultowac - glos ma tylko on i tylko on odpowiada.',
+        'Kazda druzyna moze zgadywac tylko raz wybrana gre. Jesli kolega z druzyny odpowie blednie, ta druzyna nie zgaduje juz tej gry.',
+        'Po odpowiedzi okladka sama sie odkrywa i pojawia sie nazwa gry.']],
     ['Etap 3 - Karty', [
-        'Na stole lezy 10 kart z kategoriami. Prowadzacy otwiera jedna z nich.',
-        'Pytanie ma cztery odpowiedzi: A, B, C i D - tylko jedna jest dobra.',
-        'Poprawna odpowiedz daje punkty wg mnoznika druzyny. Na start to 15 punktow.',
-        'Z kazda kolejna dobra odpowiedzia mnoznik rosnie o 5. Zla odpowiedz zeruje go do 15.',
-        'Kazda druzyna ma jedno kolo ratunkowe 50:50 - znika wtedy 2 zle odpowiedzi.']],
+        'Druzyny maja przed soba 10 kart z kategoriami.',
+        'Na poczatku etapu kazda druzyna moze (ale nie musi) wybrac 1 karte, ktora wymieni na inna, wylosowana.',
+        'Po wybraniu karty na ekranie pojawia sie pytanie z tej kategorii: ma 4 odpowiedzi (A, B, C, D), a tylko jedna jest poprawna.',
+        'Pierwsza poprawna odpowiedz druzyny daje 15 pkt, a kazda kolejna jest warta o 5 pkt wiecej (20, 25...).',
+        'Bledna odpowiedz cofa wartosc do poczatkowych 15 pkt.',
+        'Kazda druzyna ma jedno kolo ratunkowe 50/50, ktore odrzuca dwie bledne odpowiedzi.']],
     ['Wygrywa', [
         'Druzyna z najwieksza liczba punktow po trzech etapach. Powodzenia!']],
 ];
