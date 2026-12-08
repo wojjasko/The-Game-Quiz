@@ -2,7 +2,7 @@ import { h, role, ensureLayout } from '../core/dom.js';
 import { ANSWER_LETTERS } from '../core/constants.js';
 import { plain } from '../core/text.js';
 
-const SWAP_MS = 800;
+const SWAP_MS = 900;
 
 function build(root) {
   root.append(h('div', { class: 'stage3' },
@@ -19,26 +19,27 @@ function build(root) {
 
 function renderCards(root, stage3, state) {
   const grid = role(root, 'grid');
-  if (grid.children.length !== stage3.table.length) {
-    grid.replaceChildren(...stage3.table.map((_, i) => h('div', { class: 'card-item', dataset: { slot: i } })));
-    state.prevCardIds = [];
+  const firstRender = state.prevCardIds === undefined || state.prevCardIds.length === 0;
+  // A swapped card stays on the table (crossed out); its replacement is appended after the last card.
+  while (grid.children.length < stage3.table.length) {
+    const el = h('div', { class: 'card-item', dataset: { slot: grid.children.length } });
+    if (!firstRender) {
+      el.dataset.entering = '1';
+      globalThis.setTimeout(() => { delete el.dataset.entering; el.classList.remove('entering'); }, SWAP_MS);
+    }
+    grid.append(el);
   }
+  while (grid.children.length > stage3.table.length) grid.lastChild.remove();
   stage3.table.forEach((card, i) => {
     const el = grid.children[i];
     const classes = ['card-item'];
-    if (card.result && card.result !== 'NONE') classes.push(`result-${card.result}`);
+    if (card.swapped) classes.push('swapped');
+    else if (card.result && card.result !== 'NONE') classes.push(`result-${card.result}`);
     else if (card.used) classes.push('used');
+    if (el.dataset.entering) classes.push('entering');
     el.className = classes.join(' ');
     el.dataset.cardId = String(card.id);
-    el.dataset.label = plain(card.category);
-    const prevId = state.prevCardIds[i];
-    if (prevId !== undefined && prevId !== card.id) {
-      el.classList.add('swapping');
-      globalThis.setTimeout(() => { el.textContent = el.dataset.label; }, SWAP_MS / 2);
-      globalThis.setTimeout(() => el.classList.remove('swapping'), SWAP_MS);
-    } else if (!el.classList.contains('swapping')) {
-      el.textContent = plain(card.category);
-    }
+    el.textContent = plain(card.category);
   });
   state.prevCardIds = stage3.table.map((c) => c.id);
 }

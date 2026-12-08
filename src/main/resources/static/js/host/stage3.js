@@ -5,7 +5,7 @@ import { TEAMS, TEAM_LABEL, RESULT_LABEL, ANSWER_LETTERS } from '../core/constan
 function renderCards(list, s3, openId, ctx) {
   list.replaceChildren(...s3.table.map((card) => {
     const isOpen = card.id === openId;
-    const status = card.result !== 'NONE' ? RESULT_LABEL[card.result] : (card.used ? 'zamknięta bez punktów' : '');
+    const status = card.swapped ? 'wymieniona' : card.result !== 'NONE' ? RESULT_LABEL[card.result] : (card.used ? 'zamknięta bez punktów' : '');
     return h('div', { class: `card-line${card.used ? ' used' : ''}${isOpen ? ' open' : ''}`, dataset: { cardId: card.id } },
         h('span', null, h('strong', null, card.category), status ? ` (${status})` : ''),
         h('div', { class: 'row' },
