@@ -11,7 +11,7 @@ import { renderFinal } from './final.js';
 import { playPhaseTransition, updateCountdown } from './transition.js';
 import { installSoundToggle, syncCountdownSound } from './sound.js';
 import { installRules } from './rules.js';
-import { playEffectsFor } from './effects.js';
+import { playEffectsFor, playTimerEffects } from './effects.js';
 
 const RENDERERS = {
   LOBBY: (root, snap, ctx) => renderLobby(root, snap, ctx),
@@ -36,6 +36,7 @@ export function renderScreen(hudRoot, viewRoot, snap, ctx) {
   ctx.state.prevPhase = snap.phase;
 
   playEffectsFor(ctx.state.prevSnapshot, snap);
+  if (snap.phase === 'STAGE_1' && snap.stage1) playTimerEffects(ctx.state, snap.stage1.timers);
   ctx.state.prevSnapshot = snap;
 }
 
@@ -113,7 +114,7 @@ export function startScreen() {
 
   return connectGame(code, {
     onState: show,
-    onTimers: (t) => updateTimers(hudRoot, t),
+    onTimers: (t) => { updateTimers(hudRoot, t); if (snapshot && snapshot.phase === 'STAGE_1') playTimerEffects(ctx.state, t); },
     onClosed: () => closed('Pokoj zostal zamkniety przez prowadzacego.'),
     onConnected: refresh,
   });
