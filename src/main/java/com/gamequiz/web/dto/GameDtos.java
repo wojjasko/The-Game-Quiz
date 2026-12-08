@@ -52,7 +52,7 @@ public final class GameDtos {
                              String coverUrl, String answer) {
     }
 
-    public record CardView(int id, String category, boolean used, CardResult result) {
+    public record CardView(int id, String category, boolean used, boolean swapped, CardResult result) {
     }
 
     public record QuestionView(String category, String text, List<String> answers, List<AnswerKey> hiddenAnswers) {

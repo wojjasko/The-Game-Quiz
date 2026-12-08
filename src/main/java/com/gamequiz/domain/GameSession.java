@@ -36,8 +36,8 @@ public final class GameSession {
     public static final int MAX_TEAM_NAME_LENGTH = 30;
     /** Length of the "start game" countdown shown to everybody before stage 1 begins. */
     public static final int START_COUNTDOWN_SECONDS = 10;
-    public static final String DEFAULT_BLUE_NAME = "KANGURY Z KOSMOSU";
-    public static final String DEFAULT_RED_NAME = "BUNIE";
+    public static final String DEFAULT_BLUE_NAME = "BLUE";
+    public static final String DEFAULT_RED_NAME = "RED";
 
     private final String code;
     private final String hostToken;

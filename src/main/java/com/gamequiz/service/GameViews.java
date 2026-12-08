@@ -145,7 +145,7 @@ public class GameViews {
     private Stage3View stage3(Stage3State state) {
         List<CardView> table = new ArrayList<>();
         for (TableCard card : state.table()) {
-            table.add(new CardView(card.card().id(), card.card().category(), card.used(), card.result()));
+            table.add(new CardView(card.card().id(), card.card().category(), card.used(), card.swapped(), card.result()));
         }
         Map<Team, Integer> multipliers = new EnumMap<>(Team.class);
         Map<Team, Boolean> lifelines = new EnumMap<>(Team.class);

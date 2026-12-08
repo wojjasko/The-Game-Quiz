@@ -60,7 +60,10 @@ public final class Stage3State {
         }
     }
 
-    /** Replaces an unused table card with the next reserve card; the replaced card is discarded for this game. */
+    /**
+     * Swaps an unused table card: it stays on the table crossed out (and can no longer be opened) while the next
+     * reserve card is added at the end of the table.
+     */
     public void swapCard(int cardId) {
         int index = indexOfCard(cardId);
         TableCard current = table.get(index);
@@ -74,7 +77,8 @@ public final class Stage3State {
         if (replacement == null) {
             throw new IllegalStateException("There are no replacement cards left");
         }
-        table.set(index, new TableCard(replacement));
+        current.markSwapped();
+        table.add(new TableCard(replacement));
     }
 
     /** Opens the question of a card. Opening another card while one is open simply switches to it. */

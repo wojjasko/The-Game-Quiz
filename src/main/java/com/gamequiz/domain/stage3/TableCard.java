@@ -5,6 +5,7 @@ public final class TableCard {
 
     private final QuizCard card;
     private boolean used;
+    private boolean swapped;
     private CardResult result = CardResult.NONE;
 
     TableCard(QuizCard card) {
@@ -20,8 +21,18 @@ public final class TableCard {
         return used;
     }
 
+    /** {@code true} when the card was swapped out: it stays on the table crossed out and cannot be opened. */
+    public boolean swapped() {
+        return swapped;
+    }
+
     public CardResult result() {
         return result;
+    }
+
+    void markSwapped() {
+        this.swapped = true;
+        this.used = true;
     }
 
     void markUsed() {
