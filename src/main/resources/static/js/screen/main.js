@@ -11,6 +11,7 @@ import { renderFinal } from './final.js';
 import { playPhaseTransition, updateCountdown } from './transition.js';
 import { installSoundToggle, syncCountdownSound } from './sound.js';
 import { installRules } from './rules.js';
+import { playEffectsFor } from './effects.js';
 
 const RENDERERS = {
   LOBBY: (root, snap, ctx) => renderLobby(root, snap, ctx),
@@ -33,6 +34,9 @@ export function renderScreen(hudRoot, viewRoot, snap, ctx) {
   const previous = ctx.state.prevPhase;
   if (previous !== undefined && previous !== snap.phase) playPhaseTransition(snap.phase);
   ctx.state.prevPhase = snap.phase;
+
+  playEffectsFor(ctx.state.prevSnapshot, snap);
+  ctx.state.prevSnapshot = snap;
 }
 
 function showNotice(hudRoot, viewRoot, text) {

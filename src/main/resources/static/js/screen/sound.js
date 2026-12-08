@@ -51,7 +51,7 @@ function refreshButton() {
   if (!button) return;
   const locked = state.enabled && !state.unlocked;
   button.textContent = !state.enabled ? '🔇 Dzwiek wylaczony'
-    : (state.unlocked ? '🔊 Dzwiek wlaczony' : '🔇 Kliknij, aby wlaczyc dzwiek');
+      : (state.unlocked ? '🔊 Dzwiek wlaczony' : '🔇 Kliknij, aby wlaczyc dzwiek');
   button.setAttribute('aria-pressed', String(state.enabled && state.unlocked));
   // while a countdown runs and the sound is still locked, draw attention to the button
   button.classList.toggle('attention', locked && state.seconds !== null);
@@ -120,6 +120,11 @@ export function syncCountdownSound(seconds) {
     startAt(state.seconds);
   }
   refreshButton();
+}
+
+/** Whether effects may play right now: the person has not muted the sound and the browser let us unlock it. */
+export function isSoundReady() {
+  return state.enabled && state.unlocked;
 }
 
 /** For tests and debugging. */
