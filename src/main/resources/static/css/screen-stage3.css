@@ -9,7 +9,16 @@
 }
 /* closed without points: dimmed */
 .card-item.used { background: #18181b; border: 2px dashed #555; color: #666; box-shadow: none; }
-.card-item.swapping { animation: cardSwap 0.8s ease-in-out forwards; }
+.card-item { position: relative; }
+.card-item.entering { animation: cardEnter 0.9s cubic-bezier(0.25, 1, 0.5, 1) both; }
+@keyframes cardEnter { from { opacity: 0; transform: translateY(40px) scale(0.7); } to { opacity: 1; transform: none; } }
+.card-item.swapped { background: #18181b; border: 2px dashed #777; color: #666; box-shadow: none; opacity: 0.6; }
+.card-item.swapped::after {
+    content: ''; position: absolute; left: 6%; top: 50%; height: 4px; width: 88%; background: #ff3b5c; border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 59, 92, 0.8); transform-origin: left center; transform: rotate(-8deg) scaleX(1);
+    animation: strikeThrough 0.7s ease-out both;
+}
+@keyframes strikeThrough { from { transform: rotate(-8deg) scaleX(0); } to { transform: rotate(-8deg) scaleX(1); } }
 @keyframes cardSwap {
     0% { transform: scale(1) rotateY(0deg); opacity: 1; }
     50% { transform: scale(0.2) rotateY(90deg); opacity: 0; }
