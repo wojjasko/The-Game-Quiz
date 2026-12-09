@@ -49,7 +49,7 @@ public final class GameDtos {
      * {@code points} is what an answer is worth at the current level.
      */
     public record Stage2View(int selectedQuestion, List<Stage2Outcome> outcomes, int level, int points,
-                             String coverUrl, String answer) {
+                             String coverUrl, String answer, List<Team> blockedTeams) {
     }
 
     public record CardView(int id, String category, boolean used, boolean swapped, CardResult result) {
@@ -80,7 +80,20 @@ public final class GameDtos {
      */
     public record HostSnapshot(GameSnapshot game, List<PlayerView> players, List<Stage1Column> stage1Columns,
                                List<Stage2Question> stage2Questions, List<Stage3HostCard> stage3Cards,
-                               Stage3HostView stage3) {
+                               Stage3HostView stage3, List<BuzzView> stage2Buzzes) {
+    }
+
+    /** One press of the stage-2 buzzer; {@code offsetMillis} is the delay after the first press. */
+    public record BuzzView(int position, String playerName, Team team, long offsetMillis) {
+    }
+
+    public record BuzzRequest(String playerId) {
+    }
+
+    public record BuzzResponse(int position) {
+    }
+
+    public record BlockRequest(Team team, Boolean blocked) {
     }
 
     // ---- requests and responses -------------------------------------------------------------------------------

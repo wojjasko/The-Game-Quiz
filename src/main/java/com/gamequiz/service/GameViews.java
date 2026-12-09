@@ -12,6 +12,7 @@ import com.gamequiz.domain.stage2.Stage2Outcome;
 import com.gamequiz.domain.stage3.QuizCard;
 import com.gamequiz.domain.stage3.Stage3State;
 import com.gamequiz.domain.stage3.TableCard;
+import com.gamequiz.web.dto.GameDtos.BuzzView;
 import com.gamequiz.web.dto.GameDtos.CardView;
 import com.gamequiz.web.dto.GameDtos.GameSnapshot;
 import com.gamequiz.web.dto.GameDtos.HostSnapshot;
@@ -82,7 +83,18 @@ public class GameViews {
             stage3 = new Stage3HostView(card.id(), card.correct(), card.answerText(card.correct()));
         }
         return new HostSnapshot(publicSnapshot(session), players, session.stage1().columns(),
-                session.stage2().questions(), cards, stage3);
+                session.stage2().questions(), cards, stage3, buzzes(session.stage2()));
+    }
+
+    private static List<BuzzView> buzzes(Stage2State state) {
+        List<Stage2State.Buzz> list = state.buzzes();
+        List<BuzzView> views = new ArrayList<>();
+        for (int i = 0; i < list.size(); i++) {
+            Stage2State.Buzz buzz = list.get(i);
+            long offsetMillis = (buzz.atNanos() - list.get(0).atNanos()) / 1_000_000;
+            views.add(new BuzzView(i + 1, buzz.playerName(), buzz.team(), offsetMillis));
+        }
+        return views;
     }
 
     /** The two stage-1 timers, sent on their own every second while a timer runs. */
@@ -139,7 +151,8 @@ public class GameViews {
         String coverUrl = level == 0 ? null
                 : "/api/games/" + code + "/stage2/cover?v=" + selected + "-" + level;
         String answer = level == Stage2State.REVEAL_LEVEL ? state.question(selected).answer() : null;
-        return new Stage2View(selected, outcomes, level, Stage2State.pointsForLevel(level), coverUrl, answer);
+        return new Stage2View(selected, outcomes, level, Stage2State.pointsForLevel(level), coverUrl, answer,
+                List.copyOf(new java.util.TreeSet<>(state.blockedTeams())));
     }
 
     private Stage3View stage3(Stage3State state) {

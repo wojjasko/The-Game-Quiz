@@ -96,6 +96,20 @@ public class GameCommands {
         return new JoinResponse(player.id(), player.name(), player.team());
     }
 
+    /** A player presses the stage-2 buzzer. The order is the order in which the server gets the clicks. */
+    public int buzz(String code, String playerId) {
+        GameSession session = registry.require(code);
+        record Result(int position, GameSnapshot snapshot) {
+        }
+        Result result = session.locked(() -> {
+            int position = session.buzz(playerId, System.nanoTime());
+            session.touch();
+            return new Result(position, views.publicSnapshot(session));
+        });
+        broadcaster.sendState(session.code(), result.snapshot());
+        return result.position();
+    }
+
     /** A player leaves, or the host kicks somebody: knowing the secret player id is enough. */
     public void leave(String code, String playerId) {
         GameSession session = registry.require(code);

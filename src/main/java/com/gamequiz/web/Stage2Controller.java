@@ -1,7 +1,11 @@
 package com.gamequiz.web;
 
+import com.gamequiz.domain.common.Team;
 import com.gamequiz.service.CoverImages;
 import com.gamequiz.service.GameCommands;
+import com.gamequiz.web.dto.GameDtos.BlockRequest;
+import com.gamequiz.web.dto.GameDtos.BuzzRequest;
+import com.gamequiz.web.dto.GameDtos.BuzzResponse;
 import com.gamequiz.web.dto.GameDtos.LevelRequest;
 import com.gamequiz.web.dto.GameDtos.HostSnapshot;
 import com.gamequiz.web.dto.GameDtos.OutcomeRequest;
@@ -73,5 +77,26 @@ public class Stage2Controller {
                 .contentType(cover.type())
                 .cacheControl(CacheControl.noStore())
                 .body(cover.bytes());
+    }
+
+    /** Public: a player reports to answer. Returns his place in the queue. */
+    @PostMapping("/buzz")
+    public BuzzResponse buzz(@PathVariable String code, @RequestBody BuzzRequest request) {
+        return new BuzzResponse(commands.buzz(code, Args.required(request.playerId(), "playerId")));
+    }
+
+    /** Blocks (or unblocks) a team for the selected question, e.g. after its wrong answer. */
+    @PutMapping("/buzzer/block")
+    public HostSnapshot blockTeam(@PathVariable String code, @RequestHeader(TOKEN) String token,
+                                  @RequestBody BlockRequest request) {
+        Team team = Args.required(request.team(), "team");
+        boolean blocked = Args.required(request.blocked(), "blocked");
+        return commands.host(code, token, s -> s.stage2().setTeamBlocked(team, blocked));
+    }
+
+    /** Empties the buzzer list of the selected question (and unblocks the teams). */
+    @PostMapping("/buzzer/clear")
+    public HostSnapshot clearBuzzer(@PathVariable String code, @RequestHeader(TOKEN) String token) {
+        return commands.host(code, token, s -> s.stage2().clearBuzzer());
     }
 }

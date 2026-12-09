@@ -26,11 +26,13 @@ public class TimerTicker {
     private final GameRegistry registry;
     private final GameViews views;
     private final GameBroadcaster broadcaster;
+    private final CoverImages covers;
 
-    public TimerTicker(GameRegistry registry, GameViews views, GameBroadcaster broadcaster) {
+    public TimerTicker(GameRegistry registry, GameViews views, GameBroadcaster broadcaster, CoverImages covers) {
         this.registry = registry;
         this.views = views;
         this.broadcaster = broadcaster;
+        this.covers = covers;
     }
 
     @Scheduled(fixedRate = 1000)
@@ -42,8 +44,11 @@ public class TimerTicker {
                 GameSnapshot state = countdownChanged || revealed ? views.publicSnapshot(session) : null;
                 Map<Team, TimerView> timers = session.phase() == GamePhase.STAGE_1 && session.stage1().tick()
                         ? views.timers(session) : null;
-                return new Tick(state, timers);
+                var coverQuestions = session.phase() == GamePhase.LOBBY || session.phase() == GamePhase.FINISHED
+                        ? java.util.List.<com.gamequiz.domain.stage2.Stage2Question>of() : session.stage2().questions();
+                return new Tick(state, timers, coverQuestions);
             });
+            covers.warmUp(tick.coverQuestions());
             if (tick.state() != null) {
                 broadcaster.sendState(session.code(), tick.state());
             }
@@ -53,6 +58,7 @@ public class TimerTicker {
         }
     }
 
-    private record Tick(GameSnapshot state, Map<Team, TimerView> timers) {
+    private record Tick(GameSnapshot state, Map<Team, TimerView> timers,
+                        java.util.List<com.gamequiz.domain.stage2.Stage2Question> coverQuestions) {
     }
 }

@@ -24,5 +24,7 @@ public class WebConfig implements WebMvcConfigurer {
             location += "/";
         }
         registry.addResourceHandler("/media/**").addResourceLocations(location);
+
+
     }
 }

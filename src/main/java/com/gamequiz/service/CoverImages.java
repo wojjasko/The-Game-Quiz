@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class CoverImages {
 
     /** Blur strength in percent for levels 1..3. */
-    private static final int[] BLUR_PERCENT = {80, 65, 50};
+    private static final int[] BLUR_PERCENT = {90, 70, 50};
     private static final int MAX_SIDE = 1000;
     private static final double MAX_RADIUS_FRACTION = 0.10;
 
@@ -40,6 +40,35 @@ public class CoverImages {
     public CoverImages(GameRegistry registry, QuizProperties properties) {
         this.registry = registry;
         this.directory = Path.of(properties.getDataDir()).toAbsolutePath().normalize().resolve("covers");
+    }
+
+    private final java.util.concurrent.ExecutorService warmer = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+        Thread thread = new Thread(r, "cover-warmup");
+        thread.setDaemon(true);
+        return thread;
+    });
+    private final java.util.Set<String> warming = ConcurrentHashMap.newKeySet();
+
+    /**
+     * Renders the blurred levels of these covers in the background (once per file), so that the first request
+     * during the game does not have to wait for decoding a large image.
+     */
+    public void warmUp(java.util.List<com.gamequiz.domain.stage2.Stage2Question> questions) {
+        for (var question : questions) {
+            String file = question.cover();
+            if (!warming.add(file)) {
+                continue;
+            }
+            warmer.execute(() -> {
+                try {
+                    for (int level = 1; level < Stage2State.REVEAL_LEVEL; level++) {
+                        render(file, level);
+                    }
+                } catch (RuntimeException e) {
+                    warming.remove(file); // missing or broken file: the real request reports the error
+                }
+            });
+        }
     }
 
     /** A cover ready to be sent. */
