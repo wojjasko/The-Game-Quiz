@@ -232,6 +232,15 @@ public final class GameSession {
         return players.remove(playerId) != null;
     }
 
+    /** A player reports to answer in stage 2 (see {@link Stage2State#buzz}); returns the place in the queue. */
+    public int buzz(String playerId, long nowNanos) {
+        Player player = requirePlayer(playerId);
+        if (phase != GamePhase.STAGE_2) {
+            throw new IllegalStateException("The buzzer works only in stage 2");
+        }
+        return stage2.buzz(player.id(), player.name(), player.team(), nowNanos);
+    }
+
     public List<Player> players() {
         return List.copyOf(players.values());
     }

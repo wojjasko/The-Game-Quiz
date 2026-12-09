@@ -3,7 +3,10 @@ package com.gamequiz.domain.stage2;
 import com.gamequiz.domain.common.ScoreSink;
 import com.gamequiz.domain.common.Team;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,6 +36,10 @@ public final class Stage2State {
     private final int[] answerLevel = new int[QUESTION_COUNT];
     private final Team[] paidTeam = new Team[QUESTION_COUNT];
     private final int[] paidPoints = new int[QUESTION_COUNT];
+    /** Players who pressed the buzzer for the selected question, in the order the server received the clicks. */
+    private final List<Buzz> buzzes = new ArrayList<>();
+    /** Teams that may not buzz for the selected question any more (after a wrong answer). */
+    private final Set<Team> blockedTeams = EnumSet.noneOf(Team.class);
     private int revealQuestion;
     private int revealTicks;
     private final Stage2Outcome[] outcomes = new Stage2Outcome[QUESTION_COUNT];
@@ -55,10 +62,62 @@ public final class Stage2State {
         return selectedQuestion;
     }
 
-    /** Selects a question (1..8). */
+    /** One press of the buzzer; {@code atNanos} is {@link System#nanoTime()} on the server. */
+    public record Buzz(String playerId, String playerName, Team team, long atNanos) {
+    }
+
+    /** Selects a question (1..8). Another question starts with an empty buzzer list. */
     public void selectQuestion(int number) {
         checkQuestion(number);
+        if (number != selectedQuestion) {
+            clearBuzzer();
+        }
         this.selectedQuestion = number;
+    }
+
+    /**
+     * A player reports to answer. Only while the cover is visible and not yet revealed (levels 1..3); every player
+     * can press once per question and a blocked team cannot press at all.
+     * @return the place in the queue, starting at 1
+     */
+    public int buzz(String playerId, String playerName, Team team, long nowNanos) {
+        int level = levels[selectedQuestion - 1];
+        if (level < 1 || level >= REVEAL_LEVEL) {
+            throw new IllegalStateException("The buzzer is closed now");
+        }
+        if (blockedTeams.contains(team)) {
+            throw new IllegalStateException("Your team can no longer answer this game");
+        }
+        for (Buzz buzz : buzzes) {
+            if (buzz.playerId().equals(playerId)) {
+                throw new IllegalStateException("You have already pressed the buzzer for this question");
+            }
+        }
+        buzzes.add(new Buzz(playerId, playerName, team, nowNanos));
+        return buzzes.size();
+    }
+
+    public List<Buzz> buzzes() {
+        return List.copyOf(buzzes);
+    }
+
+    public Set<Team> blockedTeams() {
+        return Set.copyOf(blockedTeams);
+    }
+
+    /** The host marks a team's answer as wrong: its players cannot buzz for this question any more. */
+    public void setTeamBlocked(Team team, boolean blocked) {
+        Objects.requireNonNull(team, "team");
+        if (blocked) {
+            blockedTeams.add(team);
+        } else {
+            blockedTeams.remove(team);
+        }
+    }
+
+    public void clearBuzzer() {
+        buzzes.clear();
+        blockedTeams.clear();
     }
 
     public Stage2Outcome outcome(int number) {
@@ -159,6 +218,9 @@ public final class Stage2State {
             revealTicks = 0;
         }
         levels[number - 1] = 0;
+        if (number == selectedQuestion) {
+            clearBuzzer();
+        }
         outcomes[number - 1] = Stage2Outcome.PENDING;
     }
 
