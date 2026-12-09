@@ -164,3 +164,13 @@
     color: #fff; cursor: pointer; background: #ff007f; border: none;
 }
 .rules-close:hover { filter: brightness(1.15); }
+
+/* ---- stage-2 buzzer button (joined players only) ------------------------------------------------------------------ */
+.buzzer-btn {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9400; padding: 18px 44px;
+    border: none; border-radius: 40px; font-family: inherit; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+    color: #fff; background: #ff007f; cursor: pointer; box-shadow: 0 0 30px rgba(255, 0, 127, 0.7);
+}
+.buzzer-btn[hidden] { display: none; }
+.buzzer-btn:active:not(:disabled) { transform: translateX(-50%) scale(0.95); }
+.buzzer-btn.done, .buzzer-btn:disabled { background: #2d6a4f; box-shadow: none; cursor: default; }

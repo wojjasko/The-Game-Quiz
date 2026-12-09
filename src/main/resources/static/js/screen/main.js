@@ -11,6 +11,7 @@ import { renderFinal } from './final.js';
 import { playPhaseTransition, updateCountdown } from './transition.js';
 import { installSoundToggle, syncCountdownSound } from './sound.js';
 import { installRules } from './rules.js';
+import { updateBuzzer } from './buzzer.js';
 import { playEffectsFor, playTimerEffects } from './effects.js';
 
 const RENDERERS = {
@@ -38,6 +39,7 @@ export function renderScreen(hudRoot, viewRoot, snap, ctx) {
   playEffectsFor(ctx.state.prevSnapshot, snap);
   if (snap.phase === 'STAGE_1' && snap.stage1) playTimerEffects(ctx.state, snap.stage1.timers);
   ctx.state.prevSnapshot = snap;
+  updateBuzzer(snap, ctx);
 }
 
 function showNotice(hudRoot, viewRoot, text) {

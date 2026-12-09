@@ -49,6 +49,9 @@ export const joinGame = (code, name, team) =>
 /** Close the room: needs the host token or the access code. */
 export const closeGame = (code, { token, accessCode } = {}) =>
     request('DELETE', `/api/games/${enc(code)}`, { token, accessCode });
+/** A player presses the stage-2 buzzer; resolves to `{ position }`. */
+export const buzz = (code, playerId) =>
+    request('POST', `/api/games/${enc(code)}/stage2/buzz`, { body: { playerId } });
 export const leaveGame = (code, playerId, token) =>
     request('DELETE', `/api/games/${enc(code)}/players/${enc(playerId)}`, { token });
 
@@ -88,6 +91,8 @@ export function hostApi(code, token) {
     selectQuestion: (number) => call('PUT', `${s2}/question`, { number }),
     setOutcome: (number, outcome) => call('PUT', `${s2}/questions/${number}/outcome`, { outcome }),
     setLevel: (level) => call('PUT', `${s2}/level`, { level }),
+    blockTeam: (team, blocked) => call('PUT', `${s2}/buzzer/block`, { team, blocked }),
+    clearBuzzer: () => call('POST', `${s2}/buzzer/clear`),
     // stage 3
     swapCard: (id) => call('POST', `${s3}/cards/${id}/swap`),
     openCard: (id) => call('POST', `${s3}/cards/${id}/open`),
