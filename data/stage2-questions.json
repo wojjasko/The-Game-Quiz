@@ -1,58 +1,418 @@
 [
   {
-    "answer": "test1",
-    "cover": "demo1.jpg"
+    "answer": "Alan Wake II",
+    "cover": "Alan_Wake_II.jpg"
   },
   {
-    "answer": "test2",
-    "cover": "demo2.jpg"
+    "answer": "ARC Raiders",
+    "cover": "ARC_Raiders.png"
   },
   {
-    "answer": "test3",
-    "cover": "demo3.jpg"
+    "answer": "Assassin's Creed II",
+    "cover": "Assasins_Creed_II.jpg"
   },
   {
-    "answer": "test4",
-    "cover": "demo4.jpg"
+    "answer": "Astro Bot",
+    "cover": "Astro_Bot.jpg"
   },
   {
-    "answer": "test5",
-    "cover": "demo5.jpg"
+    "answer": "Balatro",
+    "cover": "Balatro.jpg"
   },
   {
-    "answer": "test6",
-    "cover": "demo6.jpg"
+    "answer": "Baldur's Gate III",
+    "cover": "Baldurs_Gate_III.jpg"
   },
   {
-    "answer": "test7",
-    "cover": "demo7.jpg"
+    "answer": "Batman: Arkham City",
+    "cover": "Batman_Arkham_City.jpg"
   },
   {
-    "answer": "test8",
-    "cover": "demo8.jpg"
+    "answer": "Battlefield 2",
+    "cover": "Battlefield_2.jpg"
   },
   {
-    "answer": "test9",
-    "cover": "demo9.jpg"
+    "answer": "Bayonetta",
+    "cover": "Bayonetta.jpg"
   },
   {
-    "answer": "test10",
-    "cover": "demo10.jpg"
+    "answer": "BioShock",
+    "cover": "BioShock.jpg"
   },
   {
-    "answer": "test11",
-    "cover": "p1_1.jpg"
+    "answer": "Bloodborne",
+    "cover": "Bloodborne.jpg"
   },
   {
-    "answer": "test12",
-    "cover": "p1_2.jfif"
+    "answer": "Call of Duty 4: Modern Warfare",
+    "cover": "Call_of_Duty_4_Modern_Warfare.jpg"
   },
   {
-    "answer": "test13",
-    "cover": "p1_3.jpg"
+    "answer": "Clair Obscur: Expedition 33",
+    "cover": "Clair_Obscur_Expedition_33.png"
+  },
+  {
+    "answer": "Cuphead",
+    "cover": "Cuphead.jpg"
+  },
+  {
+    "answer": "Cyberpunk 2077",
+    "cover": "Cyberpunk_2077.jpg"
+  },
+  {
+    "answer": "Dark Souls III",
+    "cover": "Dark_Souls_III.jpg"
+  },
+  {
+    "answer": "Dead Space 2",
+    "cover": "Dead_Space_2.jpg"
+  },
+  {
+    "answer": "Death Stranding",
+    "cover": "Death_Stranding.png"
+  },
+  {
+    "answer": "Death Stranding 2: On the Beach",
+    "cover": "Death_Stranding_2_On_the_Beach.png"
+  },
+  {
+    "answer": "Deus Ex",
+    "cover": "Deus_Ex.jfif"
+  },
+  {
+    "answer": "Devil May Cry 5",
+    "cover": "Devil_May_Cry_5.jpg"
+  },
+  {
+    "answer": "Disco Elysium",
+    "cover": "Disco_Elysium.jpg"
+  },
+  {
+    "answer": "Dishonored",
+    "cover": "Dishonored.jpg"
+  },
+  {
+    "answer": "Dispatch",
+    "cover": "Dispatch.png"
+  },
+  {
+    "answer": "Doom",
+    "cover": "Doom.jpg"
+  },
+  {
+    "answer": "Doom Eternal",
+    "cover": "Doom_Eternal.jpg"
+  },
+  {
+    "answer": "Dragon Age: Origins",
+    "cover": "Dragon_Age_Origins.png"
+  },
+  {
+    "answer": "Elden Ring",
+    "cover": "Elden_Ring.jpg"
+  },
+  {
+    "answer": "Factorio",
+    "cover": "Factorio.jpg"
+  },
+  {
+    "answer": "Fallout: New Vegas - Ultimate Edition",
+    "cover": "Fallout_New_Vegas_Ultimate_Edition.jpg"
+  },
+  {
+    "answer": "Final Fantasy VI",
+    "cover": "Final_Fantasy_VI.jpg"
+  },
+  {
+    "answer": "Final Fantasy VII: Rebirth",
+    "cover": "Final_Fantasy_VII_Rebirth.png"
+  },
+  {
+    "answer": "Forza Horizon 4",
+    "cover": "Forza_Horizon_4.jpg"
+  },
+  {
+    "answer": "Forza Horizon 5",
+    "cover": "Forza_Horizon_5.jpg"
+  },
+  {
+    "answer": "Frostpunk 2",
+    "cover": "Frostpunk_2.png"
+  },
+  {
+    "answer": "Ghost of Tsushima",
+    "cover": "Ghost_of_Tsushima.jpg"
+  },
+  {
+    "answer": "Ghost of Yōtei",
+    "cover": "Ghost_of_Yotei.jpg"
+  },
+  {
+    "answer": "God of War",
+    "cover": "God_of_War.jpg"
+  },
+  {
+    "answer": "God of War: Ragnarök",
+    "cover": "God_of_War_Ragnarok.jpg"
+  },
+  {
+    "answer": "Grand Theft Auto: San Andreas",
+    "cover": "Grand_Theft_Auto_San_Andreas.jpg"
+  },
+  {
+    "answer": "Grand Theft Auto V",
+    "cover": "Grand_Theft_Auto_V.jpg"
+  },
+  {
+    "answer": "Grand Theft Auto VI",
+    "cover": "Grand_Theft_Auto_VI.png"
+  },
+  {
+    "answer": "Hades",
+    "cover": "Hades.jpg"
+  },
+  {
+    "answer": "Hades II",
+    "cover": "Hades_II.png"
+  },
+  {
+    "answer": "Half-Life",
+    "cover": "Half_Life.jpg"
+  },
+  {
+    "answer": "Halo 3",
+    "cover": "Halo_3.jpg"
+  },
+  {
+    "answer": "Halo: The Master Chief Collection",
+    "cover": "Halo_The_Master_Chief_Collection.jpg"
+  },
+  {
+    "answer": "Hitman III",
+    "cover": "Hitman_III.png"
+  },
+  {
+    "answer": "Hollow Knight",
+    "cover": "Hollow_Knight.jpg"
+  },
+  {
+    "answer": "Hollow Knight: Silksong",
+    "cover": "Hollow_Knight_Silksong.png"
+  },
+  {
+    "answer": "Indiana Jones and the Great Circle",
+    "cover": "Indiana_Jones_and_the_Great_Circle.jpg"
+  },
+  {
+    "answer": "It Takes Two",
+    "cover": "It_Takes_Two.jpg"
+  },
+  {
+    "answer": "Kingdom Come: Deliverance II",
+    "cover": "Kingdom_Come_Deliverance_II.png"
+  },
+  {
+    "answer": "Lies of P",
+    "cover": "Lies_of_P.png"
+  },
+  {
+    "answer": "Mafia",
+    "cover": "Mafia.jpg"
+  },
+  {
+    "answer": "Marvel Spider-Man",
+    "cover": "Marvel_Spider_Man.png"
+  },
+  {
+    "answer": "Marvel Spider-Man 2",
+    "cover": "Marvel_Spider_Man_2.jpg"
+  },
+  {
+    "answer": "Mass Effect",
+    "cover": "Mass_Effect.png"
+  },
+  {
+    "answer": "Mass Effect 2",
+    "cover": "Mass_Effect_2.jpg"
+  },
+  {
+    "answer": "Metal Gear Solid 4: Guns of the Patriots",
+    "cover": "Metal_Gear_Solid_4_Guns_of_the_Patriots.jpg"
+  },
+  {
+    "answer": "Metroid Prime: Remastered",
+    "cover": "Metroid_Prime_Remastered.jpg"
+  },
+  {
+    "answer": "Mewgenics!",
+    "cover": "Mewgenics.jpg"
+  },
+  {
+    "answer": "Mina the Hollower",
+    "cover": "Mina_the_Hollower.png"
+  },
+  {
+    "answer": "NieR: Automata",
+    "cover": "NieR_Automata.jpg"
+  },
+  {
+    "answer": "Outer Wilds",
+    "cover": "Outer_Wilds.jpg"
+  },
+  {
+    "answer": "Persona 4: Golden",
+    "cover": "Persona_4_Golden.jpg"
+  },
+  {
+    "answer": "Persona 5",
+    "cover": "Persona_5.jpg"
+  },
+  {
+    "answer": "Persona 5: Royal",
+    "cover": "Persona_5_Royal.jpg"
+  },
+  {
+    "answer": "Portal 2",
+    "cover": "Portal_2.jpg"
+  },
+  {
+    "answer": "Pragmata",
+    "cover": "Pragmata.png"
+  },
+  {
+    "answer": "Ratchet & Clank: Rift Apart",
+    "cover": "Ratchet_and_Clank_Rift_Apart.jpg"
+  },
+  {
+    "answer": "Rayman Legends",
+    "cover": "Rayman_Legends.jpg"
   },
   {
     "answer": "Rayman Legends: Retold",
     "cover": "Rayman_Legends_Retold.png"
+  },
+  {
+    "answer": "Red Dead Redemption",
+    "cover": "Red_Dead_Redemption.jpg"
+  },
+  {
+    "answer": "Red Dead Redemption II",
+    "cover": "Red_Dead_Redemption_II.jpg"
+  },
+  {
+    "answer": "Resident Evil 4",
+    "cover": "Resident_Evil_4.jpg"
+  },
+  {
+    "answer": "Resident Evil 7: Biohazard",
+    "cover": "Resident_Evil_7_Biohazard.jpg"
+  },
+  {
+    "answer": "Resident Evil: requiem",
+    "cover": "Resident_Evil_requiem.jpg"
+  },
+  {
+    "answer": "Return of the Obra Dinn",
+    "cover": "Return_of_the_Obra_Dinn.jpg"
+  },
+  {
+    "answer": "Returnal",
+    "cover": "Returnal.jpg"
+  },
+  {
+    "answer": "Rome: Total War",
+    "cover": "Rome_Total_War.jpg"
+  },
+  {
+    "answer": "Sekiro: Shadows Die Twice",
+    "cover": "Sekiro_Shadows_Die_Twice.jpg"
+  },
+  {
+    "answer": "Shadow of the Colossus",
+    "cover": "Shadow_of_the_Colossus.jpg"
+  },
+  {
+    "answer": "Shovel Knight: Treasure Trove",
+    "cover": "Shovel_Knight_Treasure_Trove.jpg"
+  },
+  {
+    "answer": "Sid Meier's Civilization IV",
+    "cover": "Sid_Meiers_Civilization_IV.jpg"
+  },
+  {
+    "answer": "Silent Hill 2",
+    "cover": "Silent_Hill_2.png"
+  },
+  {
+    "answer": "Split Fiction",
+    "cover": "Split_Fiction.jpg"
+  },
+  {
+    "answer": "Stardew Valley",
+    "cover": "Stardew_Valley.png"
+  },
+  {
+    "answer": "Street Fighter 6",
+    "cover": "Street_Fighter_6.jpg"
+  },
+  {
+    "answer": "Super Mario Galaxy",
+    "cover": "Super_Mario_Galaxy.jpg"
+  },
+  {
+    "answer": "Super Mario Galaxy 2",
+    "cover": "Super_Mario_Galaxy_2.jpg"
+  },
+  {
+    "answer": "Super Mario Odyssey",
+    "cover": "Super_Mario_Odyssey.jpg"
+  },
+  {
+    "answer": "Tekken 8",
+    "cover": "Tekken_8.jpg"
+  },
+  {
+    "answer": "The Alters",
+    "cover": "The_Alters.png"
+  },
+  {
+    "answer": "The Binding of Isaac: Rebirth",
+    "cover": "The_Binding_of_Isaac_Rebirth.jpg"
+  },
+  {
+    "answer": "The Elder Scrolls V: Skyrim - Anniversary Edition",
+    "cover": "The_Elder_Scrolls_V_Skyrim_Anniversary_Edition.jpg"
+  },
+  {
+    "answer": "The Last of Us",
+    "cover": "The_Last_Of_Us.jpg"
+  },
+  {
+    "answer": "The Last of Us: Part II",
+    "cover": "The_Last_Of_Us_Part_II.jpg"
+  },
+  {
+    "answer": "The Legend of Zelda: Breath of the Wild",
+    "cover": "The_Legend_of_Zelda_Breath_of_the_Wild.jpg"
+  },
+  {
+    "answer": "The Legend of Zelda: Ocarina of Time",
+    "cover": "The_Legend_of_Zelda_Ocarina_of_Time.jpg"
+  },
+  {
+    "answer": "The Legend of Zelda: Tears of the Kingdom",
+    "cover": "The_Legend_of_Zelda_Tears_of_the_Kingdom.jpg"
+  },
+  {
+    "answer": "The Witcher 3: Wild Hunt",
+    "cover": "The_Witcher_3_Wild_Hunt.png"
+  },
+  {
+    "answer": "Total War: Warhammer III",
+    "cover": "Total_War_Warhammer_III.jpg"
+  },
+  {
+    "answer": "Uncharted 4: A Thief's End",
+    "cover": "Uncharted_4_A_Thiefs_End.jpg"
   }
 ]
