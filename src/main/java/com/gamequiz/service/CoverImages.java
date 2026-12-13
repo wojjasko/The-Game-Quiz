@@ -124,10 +124,10 @@ public class CoverImages {
         if (name.endsWith(".png")) {
             return MediaType.IMAGE_PNG;
         }
-        if (name.endsWith(".jpg") || name.endsWith(".jpeg")) {
+        if (name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".jfif")) {
             return MediaType.IMAGE_JPEG;
         }
-        throw new IllegalArgumentException("Unsupported cover format (use JPG or PNG): " + file);
+        throw new IllegalArgumentException("Unsupported cover format (use JPG, JFIF or PNG): " + file);
     }
 
     private static byte[] blurred(Path path, int percent) throws IOException {
