@@ -49,6 +49,9 @@ export const joinGame = (code, name, team) =>
 /** Close the room: needs the host token or the access code. */
 export const closeGame = (code, { token, accessCode } = {}) =>
     request('DELETE', `/api/games/${enc(code)}`, { token, accessCode });
+/** Is this player id still part of the game? Resolves to `{ playerId, name, team }`, rejects with 404 when not. */
+export const getPlayer = (code, playerId) =>
+    request('GET', `/api/games/${enc(code)}/players/${enc(playerId)}`);
 /** A player presses the stage-2 buzzer; resolves to `{ position }`. */
 export const buzz = (code, playerId) =>
     request('POST', `/api/games/${enc(code)}/stage2/buzz`, { body: { playerId } });

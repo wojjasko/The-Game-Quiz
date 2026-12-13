@@ -37,6 +37,9 @@ export function updateBuzzer(snap, ctx) {
         } catch (e) {
             if (/already pressed/.test(e.message)) {
                 ctx.state.buzzed = { question: stage2.selectedQuestion, position: '?' };
+            } else if (/Player not found/.test(e.message)) {
+                ctx.forget();
+                toast('Nie ma Cie juz w tej grze - dolacz ponownie.');
             } else {
                 btn.disabled = false;
                 toast(e.message);
