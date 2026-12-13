@@ -72,6 +72,12 @@ public class GameController {
         return commands.join(code, request.name(), Args.required(request.team(), "team"));
     }
 
+    /** 200 with the player's name and team while he is in the game, 404 when he was removed or never existed. */
+    @GetMapping("/{code}/players/{playerId}")
+    public JoinResponse player(@PathVariable String code, @PathVariable String playerId) {
+        return commands.player(code, playerId);
+    }
+
     @DeleteMapping("/{code}/players/{playerId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void leave(@PathVariable String code, @PathVariable String playerId) {

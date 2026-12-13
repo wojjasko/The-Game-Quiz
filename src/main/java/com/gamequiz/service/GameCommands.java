@@ -96,6 +96,13 @@ public class GameCommands {
         return new JoinResponse(player.id(), player.name(), player.team());
     }
 
+    /** Who is this player id? Lets a returning browser check that it still belongs to the game. */
+    public JoinResponse player(String code, String playerId) {
+        GameSession session = registry.require(code);
+        Player player = session.locked(() -> session.player(playerId));
+        return new JoinResponse(player.id(), player.name(), player.team());
+    }
+
     /** A player presses the stage-2 buzzer. The order is the order in which the server gets the clicks. */
     public int buzz(String code, String playerId) {
         GameSession session = registry.require(code);

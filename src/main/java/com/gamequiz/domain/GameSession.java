@@ -241,6 +241,11 @@ public final class GameSession {
         return stage2.buzz(player.id(), player.name(), player.team(), nowNanos);
     }
 
+    /** The player with this secret id; throws {@link NoSuchElementException} when he is not in the game (any more). */
+    public Player player(String playerId) {
+        return requirePlayer(playerId);
+    }
+
     public List<Player> players() {
         return List.copyOf(players.values());
     }
