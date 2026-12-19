@@ -1,6 +1,6 @@
 import { h, role, ensureLayout, protectMedia } from '../core/dom.js';
 import { ROW_POINTS } from '../core/constants.js';
-import { plain } from '../core/text.js';
+import { fitText, afterFonts } from '../core/text.js';
 
 export const LINE_HIGHLIGHT_MS = 3000;
 const WAITING_TEXT = 'Oczekiwanie na uruchomienie pytania przez prowadzacego...';
@@ -19,13 +19,14 @@ function build(root) {
 
 function renderBoard(grid, stage1) {
   const kids = [h('div', { class: 'board-corner' })];
-  stage1.categories.forEach((c) => kids.push(h('div', { class: 'category-item' }, plain(c))));
+  stage1.categories.forEach((c) => kids.push(h('div', { class: 'category-item' }, String(c))));
   stage1.board.forEach((row, r) => {
     kids.push(h('div', { class: 'point-label' }, `${ROW_POINTS[r]} >`));
     row.forEach((status, c) => kids.push(
         h('div', { class: `cell tile-${status}`, dataset: { row: r, col: c, status } })));
   });
   grid.replaceChildren(...kids);
+  afterFonts(() => grid.querySelectorAll('.category-item').forEach((el) => fitText(el, 15, 8)));
 }
 
 function applyLineClasses(root, state) {
@@ -87,7 +88,7 @@ export function renderStage1(root, stage1, ctx) {
   ensureLayout(root, 'stage1', build);
   renderBoard(role(root, 'board'), stage1);
   trackLines(root, ctx.state, stage1.completedLines);
-  role(root, 'question').textContent = plain(stage1.question) || WAITING_TEXT;
+  role(root, 'question').textContent = stage1.question || WAITING_TEXT;
   animateQuestionChange(root, ctx.state, stage1);
   const img = role(root, 'image');
   setMedia(img, stage1.imageUrl);

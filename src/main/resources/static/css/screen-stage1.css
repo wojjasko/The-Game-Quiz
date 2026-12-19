@@ -6,7 +6,8 @@
 .category-item {
     width: 115px; min-height: 40px; display: flex; align-items: center; justify-content: center;
     text-align: center; font-weight: 700; color: #fff; font-size: 14px; text-transform: uppercase;
-    word-break: break-word; margin-bottom: 5px;
+    word-break: normal; overflow-wrap: normal; margin-bottom: 5px;
+    font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; /* has Polish letters, unlike Orbitron */
 }
 .point-label {
     font-size: 24px; font-weight: 700; color: #45f3ff; display: flex; align-items: center;
@@ -29,6 +30,7 @@
 }
 
 .question-box {
+    font-family: 'Exo 2', 'Segoe UI', system-ui, sans-serif; /* Polish letters */
     width: 500px; max-width: 100%; background: rgba(22, 27, 34, 0.85); border: 2px solid #66fcf1;
     border-radius: 14px; padding: 22px; min-height: 310px; text-align: left; color: #fff;
     box-shadow: 0 0 20px rgba(102, 252, 241, 0.15); line-height: 1.5; backdrop-filter: blur(5px);

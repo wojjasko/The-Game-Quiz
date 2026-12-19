@@ -1,6 +1,6 @@
 import { h, role, ensureLayout } from '../core/dom.js';
 import { ANSWER_LETTERS } from '../core/constants.js';
-import { plain } from '../core/text.js';
+import { fitText, afterFonts } from '../core/text.js';
 
 const SWAP_MS = 900;
 
@@ -39,7 +39,8 @@ function renderCards(root, stage3, state) {
     if (el.dataset.entering) classes.push('entering');
     el.className = classes.join(' ');
     el.dataset.cardId = String(card.id);
-    el.textContent = plain(card.category);
+    el.textContent = card.category;
+    afterFonts(() => fitText(el, 18, 9));
   });
   state.prevCardIds = stage3.table.map((c) => c.id);
 }
@@ -48,15 +49,15 @@ function renderQuestion(root, question) {
   const modal = role(root, 'modal');
   modal.classList.toggle('visible', !!question);
   if (!question) return;
-  role(root, 'category').textContent = plain(question.category);
-  role(root, 'text').textContent = plain(question.text);
+  role(root, 'category').textContent = question.category;
+  role(root, 'text').textContent = question.text;
   const hidden = new Set(question.hiddenAnswers || []);
   ANSWER_LETTERS.forEach((letter, i) => {
     const box = modal.querySelector(`.answer-btn[data-letter="${letter}"]`);
     const isHidden = hidden.has(letter);
     box.classList.toggle('hidden-answer', isHidden);
     box.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
-    box.querySelector('.answer-text').textContent = isHidden ? '' : plain(question.answers[i] ?? '');
+    box.querySelector('.answer-text').textContent = isHidden ? '' : (question.answers[i] ?? '');
   });
 }
 
